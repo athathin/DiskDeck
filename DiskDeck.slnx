@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="DiskDeck.Tests/DiskDeck.Tests.csproj" />
+  <Project Path="DiskDeck/DiskDeck.csproj" />
+</Solution>

@@ -1,0 +1,19 @@
+# Changelog
+
+What changed in each version of DiskDeck. The newest version is always on the [releases page](https://github.com/athathin/DiskDeck/releases/latest), and DiskDeck installs it by itself (Settings › System).
+
+## 0.1.0 (20 Dec 2026)
+
+New:
+- A map of blocks for any drive or folder, each block as big as the space it takes; zoom with the wheel or a double-click, back with the mouse's back button.
+- Fast scan as administrator on NTFS drives (reads the drive's file table directly), with a normal scan as the fallback.
+- Live changes while DiskDeck is open.
+- Filter and search by name, `*.ext` patterns, size and age.
+- File types by kind and extension, and the 100 biggest files or folders.
+- Snapshots, saved by hand or by themselves, and a compare that shows what grew and what's gone.
+- Clean up of caches, temp files, the Recycle Bin, Windows.old and node_modules.
+- Duplicate files.
+- Tabs for several drives or folders at once.
+- Delete to the Recycle Bin, with a "Delete permanently?" warning when the bin can't take it.
+- Free space on drives, size on disk, export to CSV or text, and "Open in DiskDeck" in Explorer's right-click menu.
+- Updates by itself from GitHub releases (Settings › System).
