@@ -42,6 +42,20 @@ internal static class FolderScanner
     [System.Runtime.InteropServices.DllImport("kernel32.dll")]
     private static extern bool FindClose(nint h);
 
+    /// <summary>When it was changed; 0 for a damaged date (.NET can't hold one past the year 9999 and throws).</summary>
+    private static long Stamp(ref FileSystemEntry x)
+    {
+        try { return x.LastWriteTimeUtc.ToFileTime(); }
+        catch (ArgumentOutOfRangeException) { return 0; }
+    }
+
+    /// <inheritdoc cref="Stamp(ref FileSystemEntry)"/>
+    public static long Stamp(FileSystemInfo x)
+    {
+        try { return x.LastWriteTimeUtc.ToFileTimeUtc(); }
+        catch (ArgumentOutOfRangeException) { return 0; }
+    }
+
     private static readonly EnumerationOptions Options = new()
     {
         AttributesToSkip = 0,
@@ -114,7 +128,7 @@ internal static class FolderScanner
         try
         {
             var e = new FileSystemEnumerable<Entry>(path, (ref FileSystemEntry x) => new Entry(
-                pool.Get(x.FileName), x.IsDirectory ? 0 : x.Length, x.LastWriteTimeUtc.ToFileTime(), x.IsDirectory,
+                pool.Get(x.FileName), x.IsDirectory ? 0 : x.Length, Stamp(ref x), x.IsDirectory,
                 (x.Attributes & FileAttributes.ReparsePoint) != 0, IsOnline(x.Attributes)), Options);
             foreach (var entry in e) entries.Add(entry);
         }

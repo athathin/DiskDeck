@@ -2,6 +2,11 @@
 
 What changed in each version of DiskDeck. The newest version is always on the [releases page](https://github.com/athathin/DiskDeck/releases/latest), and DiskDeck installs it by itself (Settings › System).
 
+## 0.1.2 (22 Dec 2026)
+
+Fixed:
+- A file or folder with a damaged date (past the year 9999) no longer breaks a scan: it is shown and counted like the others.
+
 ## 0.1.1 (22 Dec 2026)
 
 Fixed:

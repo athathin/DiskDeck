@@ -132,13 +132,13 @@ internal sealed class LiveWatch : IDisposable
                     changed += Math.Abs(now - had.Size);
                     had.Size = now;
                     had.Flags = online ? had.Flags | NodeFlags.Online : had.Flags & ~NodeFlags.Online;
-                    had.Modified = fi.LastWriteTimeUtc.ToFileTimeUtc();
+                    had.Modified = FolderScanner.Stamp(fi);
                 }
                 kids.Add(had);
                 old.Remove(info.Name);
                 continue;
             }
-            var n = new Node(info.Name, folder, isFolder) { Modified = info.LastWriteTimeUtc.ToFileTimeUtc() };
+            var n = new Node(info.Name, folder, isFolder) { Modified = FolderScanner.Stamp(info) };
             if (isFolder)
             {
                 if ((info.Attributes & FileAttributes.ReparsePoint) != 0 && FolderScanner.IsLink(info.FullName)) n.Flags |= NodeFlags.Reparse;
