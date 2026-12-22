@@ -2,6 +2,12 @@
 
 What changed in each version of DiskDeck. The newest version is always on the [releases page](https://github.com/athathin/DiskDeck/releases/latest), and DiskDeck installs it by itself (Settings › System).
 
+## 0.1.1 (22 Dec 2026)
+
+Fixed:
+- An update whose download stalls no longer keeps DiskDeck from opening: after 30 seconds without any data it gives up, DiskDeck starts
+  as it is, and the update is tried again later.
+
 ## 0.1.0 (20 Dec 2026)
 
 New:
