@@ -108,7 +108,6 @@ internal static class Analysis
     public static List<KindRow> ByKind(IEnumerable<TypeRow> types) =>
         types.GroupBy(t => t.Kind).Select(g => new KindRow(g.Key, g.Sum(t => t.Bytes), g.Sum(t => t.Files))).OrderByDescending(k => k.Bytes).ToList();
 
-    /// <summary>The <paramref name="count"/> biggest files (or folders) under <paramref name="root"/>, biggest first.</summary>
     /// <summary>True when <paramref name="name"/> matches the search: a pattern with * or ? matches the whole name,
     /// otherwise every word has to be in it (case ignored).</summary>
     public static bool NameMatches(string name, string[] words)
@@ -121,8 +120,6 @@ internal static class Analysis
         return true;
     }
 
-    /// <summary>Files and folders under <paramref name="root"/> whose name matches <paramref name="query"/>, biggest first
-    /// (at most <paramref name="count"/>; <paramref name="total"/> = all matches).</summary>
     /// <summary>About what the files take on the drive: each one rounded up to whole clusters (tiny ones kept in the file table count 0).</summary>
     public static long OnDisk(Node root, long cluster)
     {

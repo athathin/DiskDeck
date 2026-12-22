@@ -70,6 +70,8 @@ internal static class Store
         }
     }
 
+    private static readonly JsonSerializerOptions Indented = new() { WriteIndented = true };
+
     public static void Update(Action<Settings> change)
     {
         change(Current);
@@ -77,7 +79,7 @@ internal static class Store
         {
             Directory.CreateDirectory(Paths.Data);
             var tmp = Paths.Settings + ".tmp";
-            File.WriteAllText(tmp, JsonSerializer.Serialize(Current, new JsonSerializerOptions { WriteIndented = true }));
+            File.WriteAllText(tmp, JsonSerializer.Serialize(Current, Indented));
             File.Move(tmp, Paths.Settings, true);
         }
         catch (Exception e) { Log.Write(e, "Settings save"); }

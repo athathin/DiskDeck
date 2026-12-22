@@ -75,10 +75,10 @@ internal sealed partial class MainWindow
         if (open) RefreshPanel();
     }
 
-    /// <summary>Builds the panel's tab again (<paramref name="soft"/>: after a live change, keep the scroll position).</summary>
     private DateTime _heavyAt;
     private DispatcherTimer? _heavyLater;
 
+    /// <summary>Builds the panel's tab again (<paramref name="soft"/>: after a live change, keep the scroll position).</summary>
     private void RefreshPanel(bool soft = false, bool live = false)
     {
         if (_panel.Visibility != Visibility.Visible) { BuildTabs(); return; }

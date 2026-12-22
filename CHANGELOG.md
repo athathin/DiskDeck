@@ -2,6 +2,11 @@
 
 What changed in each version of DiskDeck. The newest version is always on the [releases page](https://github.com/athathin/DiskDeck/releases/latest), and DiskDeck installs it by itself (Settings › System).
 
+## 0.1.3 (22 Dec 2026)
+
+Changed:
+- A finished scan that stays open rests until something on the drive changes, instead of looking every second.
+
 ## 0.1.2 (22 Dec 2026)
 
 Fixed:

@@ -15,7 +15,7 @@ internal sealed class LiveWatch : IDisposable
     private readonly ConcurrentDictionary<string, byte> _dirty = new(StringComparer.OrdinalIgnoreCase);
     private readonly Timer _timer;
     private readonly CancellationTokenSource _stop = new();
-    private int _running;
+    private int _running, _waiting;
 
     private long _bytes;
 
@@ -47,19 +47,31 @@ internal sealed class LiveWatch : IDisposable
             if (e.GetException() is InternalBufferOverflowException) Overflowed?.Invoke();
             else Log.Write(e.GetException(), "Watch");
         };
-        _timer = new Timer(_ => Flush(), null, 1200, 1200);
+        _timer = new Timer(_ => Flush());   // runs only after a change (see Mark)
         _watcher.EnableRaisingEvents = true;
     }
 
     private void Mark(string path)
     {
         var parent = Path.GetDirectoryName(path);
-        if (parent is not null) _dirty[parent] = 0;
+        if (parent is null) return;
+        _dirty[parent] = 0;
+        Wake();
+    }
+
+    /// <summary>The changes are looked at in a moment (once, however many come until then).</summary>
+    private void Wake()
+    {
+        if (Interlocked.Exchange(ref _waiting, 1) == 1) return;
+        try { _timer.Change(1200, Timeout.Infinite); }
+        catch (ObjectDisposedException) { }
     }
 
     private void Flush()
     {
-        if (_dirty.IsEmpty || Interlocked.Exchange(ref _running, 1) == 1) return;
+        Interlocked.Exchange(ref _waiting, 0);   // (before reading the changes: one that comes now wakes it again)
+        if (_dirty.IsEmpty) return;
+        if (Interlocked.Exchange(ref _running, 1) == 1) { Wake(); return; }   // the last batch is still busy: after it
         try
         {
             var folders = _dirty.Keys.ToList();
