@@ -2,6 +2,11 @@
 
 What changed in each version of DiskDeck. The newest version is always on the [releases page](https://github.com/athathin/DiskDeck/releases/latest), and DiskDeck installs it by itself (Settings › System).
 
+## 0.1.4 (23 Dec 2026)
+
+New:
+- Settings › System › Shortcuts: switches that put DiskDeck on the desktop and in the Start menu, or take it away again.
+
 ## 0.1.3 (22 Dec 2026)
 
 Changed:
