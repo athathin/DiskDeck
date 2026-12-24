@@ -5,6 +5,9 @@ using DeckUpdates;
 using DiskDeck.Scan;
 using DiskDeck.Services;
 
+// it can run as administrator: Windows' DLLs are never looked for next to the exe
+[assembly: System.Runtime.InteropServices.DefaultDllImportSearchPaths(System.Runtime.InteropServices.DllImportSearchPath.System32)]
+
 namespace DiskDeck;
 
 internal static class Program
@@ -14,6 +17,7 @@ internal static class Program
     {
         // a quoted drive root ("C:\") reaches us as C:" (the backslash escaped the quote): make it C:\ again
         args = [.. args.Select(a => a.TrimEnd('"') is var t && t.Length == 2 && t[1] == ':' ? t + "\\" : a)];
+        if (Admin.Harden(args)) return 0;
         Updater.Init("DiskDeck", Paths.Data, args, enabled: !Paths.TestCopy);
 
         if (args.Length == 3 && args[0] == "--check-fast") { FastCheck.Run(args[1], args[2]); return 0; }
@@ -73,6 +77,8 @@ internal sealed class App(string[] args) : Application
             x.Handled = true;
         };
         TaskScheduler.UnobservedTaskException += (_, x) => { Log.Write(x.Exception, "Task"); x.SetObserved(); };
+        SettingsKit.Rights = new("As administrator NTFS drives are scanned by reading their file table: a whole drive in seconds.",
+            () => Store.Current.AskAdmin, on => Store.Update(x => x.AskAdmin = on), () => RestartAsAdmin());
         _window = new MainWindow();
         MainWindow = _window;
         _window.Show();
@@ -87,7 +93,7 @@ internal sealed class App(string[] args) : Application
     /// <summary>Starts again as administrator (the user is asked), then this one exits.</summary>
     public void RestartAsAdmin(string? scan = null)
     {
-        if (!Program.Elevate(scan is null ? [] : [scan])) return;
+        if (Paths.TestCopy || !Program.Elevate(scan is null ? [] : [scan])) return;
         Shutdown();
     }
 }

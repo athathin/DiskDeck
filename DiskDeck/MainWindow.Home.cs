@@ -25,6 +25,8 @@ internal sealed partial class MainWindow
         page.Children.Add(Ui.Muted(MftScanner.IsAdmin
             ? "Pick one to see where its space went. NTFS drives are scanned in seconds by reading their file table."
             : "Pick one to see where its space went. Running without admin rights: drives are scanned folder by folder.", 13, new Thickness(0, 4, 0, 16)));
+        if (!MftScanner.IsAdmin && !Paths.TestCopy)
+            page.Children.Add(Ui.LeftButton(G.Shield, DeckUpdates.SettingsKit.RestartAsAdmin, () => App.Current.RestartAsAdmin(), margin: new Thickness(0, 0, 0, 16)));
 
         var drives = new WrapPanel();
         foreach (var d in DriveInfo.GetDrives())

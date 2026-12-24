@@ -579,7 +579,7 @@ internal sealed partial class MainWindow : Window
     {
         if (_scan is null || _home.Visibility == Visibility.Visible)
         {
-            _status.Text = MftScanner.IsAdmin ? "Fast scans are on (running as administrator)." : "Normal scans: restart as administrator (Settings › Scanning) for fast ones.";
+            _status.Text = MftScanner.IsAdmin ? "Fast scans are on (running as administrator)." : "Normal scans: restart as administrator (Drives page, or Settings › System) for fast ones.";
             _statusRight.Text = "";
             return;
         }
@@ -620,9 +620,7 @@ internal sealed partial class MainWindow : Window
             ? "DiskDeck is running as administrator, so NTFS drives are scanned by reading their file table: a whole drive in seconds."
             : "DiskDeck is running without admin rights, so drives are scanned folder by folder (slower).";
         page.Children.Add(SettingsKit.Card("Fast scans", note, null,
-            MftScanner.IsAdmin ? null : SettingsKit.CardButton("Restart as administrator", () => App.Current.RestartAsAdmin())));
-        page.Children.Add(SettingsKit.Switch("Ask for admin rights when DiskDeck starts", "Windows asks each time; say No to run with normal scans.",
-            Store.Current.AskAdmin, v => Store.Update(x => x.AskAdmin = v)));
+            MftScanner.IsAdmin ? null : SettingsKit.CardButton(SettingsKit.RestartAsAdmin, () => App.Current.RestartAsAdmin())));
         page.Children.Add(SettingsKit.Heading("After a scan"));
         page.Children.Add(SettingsKit.Switch("Follow changes live", "Files that are added, deleted or grow show up in the treemap without scanning again.",
             Store.Current.FollowChanges, v =>
@@ -686,7 +684,7 @@ internal sealed partial class MainWindow : Window
 
     public static void ShowInExplorer(string path)
     {
-        try { Process.Start("explorer.exe", $"/select,\"{path}\""); }
+        try { Process.Start(Admin.Explorer, $"/select,\"{path}\""); }
         catch (Exception e) { Log.Write(e, "Explorer " + path); }
     }
 

@@ -2,6 +2,16 @@
 
 What changed in each version of DiskDeck. The newest version is always on the [releases page](https://github.com/athathin/DiskDeck/releases/latest), and DiskDeck installs it by itself (Settings › System).
 
+## 0.1.5 (24 Dec 2026)
+
+Security:
+- Updates are only installed when they carry the developer's signature. A file that somebody else puts on DiskDeck's GitHub page is never
+  installed; Settings › System then says so.
+- As administrator, DiskDeck keeps the files it unpacks in a folder that other programs can't change.
+
+New:
+- "Restart as administrator" is on the Drives page too, and the switch for starting DiskDeck as administrator is now in Settings › System.
+
 ## 0.1.4 (23 Dec 2026)
 
 New:
