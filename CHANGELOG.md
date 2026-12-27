@@ -2,10 +2,13 @@
 
 What changed in each version of DiskDeck. The newest version is always on the [releases page](https://github.com/athathin/DiskDeck/releases/latest), and DiskDeck installs it by itself (Settings › System).
 
-## Next
+## 0.1.6 (27 Dec 2026)
 
 New:
 - Folders and "Show in folder" open in the program you use for folders, if that isn't File Explorer.
+
+Fixed:
+- A settings or data file that another program holds open for a moment no longer makes DiskDeck start empty, and a damaged one is kept as a copy.
 
 ## 0.1.5 (24 Dec 2026)
 

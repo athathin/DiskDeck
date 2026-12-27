@@ -64,7 +64,7 @@ internal static class Store
         get
         {
             if (_current is not null) return _current;
-            try { _current = File.Exists(Paths.Settings) ? JsonSerializer.Deserialize<Settings>(File.ReadAllText(Paths.Settings)) : null; }
+            try { _current = File.Exists(Paths.Settings) ? DeckUpdates.SafeFile.Load(Paths.Settings, f => JsonSerializer.Deserialize<Settings>(File.ReadAllText(f))) : null; }
             catch (Exception e) { Log.Write(e, "Settings"); }
             return _current ??= new Settings();
         }
