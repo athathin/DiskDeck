@@ -682,11 +682,7 @@ internal sealed partial class MainWindow : Window
         catch (Exception e) { Log.Write(e, "Open " + path); }
     }
 
-    public static void ShowInExplorer(string path)
-    {
-        try { Process.Start(Admin.Explorer, $"/select,\"{path}\""); }
-        catch (Exception e) { Log.Write(e, "Explorer " + path); }
-    }
+    public static void ShowInFolder(string path) => FolderWindow.Show(path);
 
     private static void RememberRecent(string path)
     {

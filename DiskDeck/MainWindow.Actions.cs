@@ -123,7 +123,7 @@ internal sealed partial class MainWindow
         if (n.IsFolder && n != _view) menu.Items.Add(Ui.Item("Zoom in", () => Go(n), G.ZoomIn, "Double-click"));
         if (_view?.Parent is not null && n == _view) menu.Items.Add(Ui.Item("Up one level", GoUp, G.Up, "Backspace"));
         menu.Items.Add(Ui.Item("Open", () => OpenPath(n.Path), G.Open));
-        menu.Items.Add(Ui.Item("Show in Explorer", () => ShowInExplorer(n.Path), G.FolderOpen));
+        menu.Items.Add(Ui.Item("Show in folder", () => ShowInFolder(n.Path), G.FolderOpen));
         menu.Items.Add(Ui.Item("Copy path", () => CopyPath(n), G.Copy));
         if (n.IsFolder) menu.Items.Add(Ui.Item("Scan this folder on its own", () => StartScan(n.Path), G.Search));
         if (n.IsFolder && _scan is { Done: true }) menu.Items.Add(Ui.Item("Refresh this folder", () => RefreshFolder(n), G.Refresh));

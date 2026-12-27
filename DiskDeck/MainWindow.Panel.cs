@@ -227,7 +227,7 @@ internal sealed partial class MainWindow
         }
         if (n.IsFolder && n != _view) Act(G.ZoomIn, "Zoom in", () => Go(n));
         Act(G.Open, "Open", () => OpenPath(n.Path));
-        Act(G.FolderOpen, "Show in Explorer", () => ShowInExplorer(n.Path));
+        Act(G.FolderOpen, "Show in folder", () => ShowInFolder(n.Path));
         Act(G.Copy, "Copy path", () => CopyPath(n));
         if (n.Parent is not null) Act(G.Delete, "Delete…", () => DeleteNode(n));
         page.Children.Add(actions);
@@ -265,7 +265,7 @@ internal sealed partial class MainWindow
         panel.Children.Add(track);
         b.Content = panel;
         b.Click += (_, _) => click();
-        b.MouseDoubleClick += (_, e) => { if (k.IsFolder) Go(k); else ShowInExplorer(k.Path); e.Handled = true; };
+        b.MouseDoubleClick += (_, e) => { if (k.IsFolder) Go(k); else ShowInFolder(k.Path); e.Handled = true; };
         b.MouseRightButtonUp += (_, e) => { NodeMenu(k).IsOpen = true; e.Handled = true; };
         b.ToolTip = k.Path;
         Ui.AutomationName(b, k.Name);

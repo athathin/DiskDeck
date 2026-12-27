@@ -15,6 +15,7 @@ internal static class Program
     [STAThread]
     private static int Main(string[] args)
     {
+        if (FolderWindow.Asked(args)) return 0;
         // a quoted drive root ("C:\") reaches us as C:" (the backslash escaped the quote): make it C:\ again
         args = [.. args.Select(a => a.TrimEnd('"') is var t && t.Length == 2 && t[1] == ':' ? t + "\\" : a)];
         if (Admin.Harden(args)) return 0;
